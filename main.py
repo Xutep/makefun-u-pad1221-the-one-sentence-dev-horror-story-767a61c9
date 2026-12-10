@@ -22,11 +22,15 @@ STORY = (
 def main() -> None:
     # One sentence, 1-200 characters, no abbreviations with periods.
     assert STORY.count(".") == 1, "entry must be exactly one sentence"
+    assert "  " not in STORY, "entry must not contain double spaces"
+    assert STORY.endswith("."), "entry must end its single sentence"
     assert 1 <= len(STORY) <= 200, f"entry is {len(STORY)} characters"
     assert STORY.strip() == STORY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY + "\n")
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        assert f.read() == STORY + "\n", "written entry differs from story"
 
 
 if __name__ == "__main__":
